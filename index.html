@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vidhi Sharma — Software Engineering</title>
+  <meta name="description" content="Vidhi Sharma, computer science student at IIT Jodhpur. Projects in database systems, distributed inference and algorithms.">
+  <meta name="theme-color" content="#070711">
+  <meta property="og:title" content="Vidhi Sharma — Software Engineering">
+  <meta property="og:description" content="Database systems, distributed inference and algorithms. Selected work by Vidhi Sharma at IIT Jodhpur.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/vs.svg" type="image/svg+xml">
+  <script src="assets/demos.js?v=18" defer></script>
+  <link rel="preload" href="./assets/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css?v=18">
+  <script src="./assets/navigation.js?v=18" defer></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <header>
+    <div class="bar wrap">
+      <nav aria-label="Main">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <a class="brand" href="#about" aria-label="Vidhi Sharma, home"><img src="assets/knot.svg" alt="" width="38" height="38"></a>
+  <div class="progress" aria-hidden="true"></div>
+  <main>
+    <section id="about" tabindex="-1" aria-labelledby="name">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1 id="name">Vidhi<br>Sharma</h1>
+        <p class="intro">I build databases and AI systems that handle concurrent requests and recover from failures.</p>
+        <p class="school">B.Tech. in Computer Science<br>IIT Jodhpur · Class of 2028</p>
+        <div class="links"><a href="assets/Vidhi-Sharma-Resume.pdf">Résumé ↗</a><a href="https://github.com/skittulls">GitHub ↗</a><a href="https://www.linkedin.com/in/vidhisharma0609/">LinkedIn ↗</a></div>
+      </div>
+      <a class="next wrap" href="#projects">Projects ↓</a>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="watermark">Projects</h2>
+      <div class="rail" role="group" aria-label="Choose a project"></div>
+      <div class="wrap controls" hidden>
+        <button aria-label="Previous project">←</button>
+        <button aria-label="Next project">→</button>
+      </div>
+      <div class="wrap records">
+        <article id="aerokv">
+          <h3>AeroKV</h3>
+          <p class="kind">In-memory database</p>
+          <p>AeroKV stores key-value pairs in memory. Redis clients can read and write data over TCP using GET and SET.</p>
+          <p class="result"><strong>45,000+ operations per second</strong> with 100 concurrent clients in a local benchmark.</p>
+          <p class="tech">C++17 · TCP sockets · Redis protocol (RESP)</p>
+          <details><summary>How it works</summary><p>An eight-thread worker pool handles client connections. Multiple readers can access the data at once, while writes get exclusive access. On restart, AeroKV loads a saved snapshot and replays later changes from an append-only log.</p></details>
+          <a href="https://github.com/skittulls/AeroKV">View AeroKV on GitHub ↗</a>
+        </article>
+        <article id="nexus">
+          <h3>NexusInfer</h3>
+          <p class="kind">Distributed AI inference</p>
+          <p>I built an API that queues text analysis requests and distributes them across workers. Each worker loads a model on first use and keeps it in memory for subsequent requests.</p>
+          <p class="result"><strong>Three language tasks</strong> — sentiment analysis, summarization and named entity recognition.</p>
+          <p class="tech">FastAPI · Celery · Redis · PostgreSQL · Docker</p>
+          <details><summary>How it works</summary><p>Celery workers acknowledge tasks after processing and retry failed jobs with increasing delays. If Redis becomes unavailable, the API processes requests synchronously.</p></details>
+          <a href="https://github.com/skittulls/NexusInfer">View NexusInfer on GitHub ↗</a>
+        </article>
+        <article id="imprint">
+          <h3>Imprint</h3>
+          <p class="kind">Few-shot style attribution</p>
+          <p>Imprint compares paintings by visual style. It uses a small set of reference works to identify the most likely artist behind a new painting.</p>
+          <p class="result"><strong>68.92% accuracy</strong> across five previously unseen artists, with five reference paintings per artist.</p>
+          <p class="tech">ResNet-18 · Metric learning · Self-attention</p>
+          <details><summary>How it works</summary><p>The model measures how texture features occur together at three depths of a neural network. An attention layer weights those patterns to produce a 128-dimensional vector for each painting. Distances between vectors determine the closest stylistic matches.</p></details>
+          <a href="https://github.com/skittulls/imprint">View Imprint on GitHub ↗</a>
+        </article>
+        <article id="toydb">
+          <h3>ToyDB</h3>
+          <p class="kind">Storage and indexing</p>
+          <p>I extended a teaching database in C with configurable page caching, variable-length records and a bulk loader for B+ tree indexes.</p>
+          <p class="result">For 17,813 records, bulk loading used <strong>101 index pages</strong>. Inserting records individually used 135.</p>
+          <p class="tech">C · Buffer management · B+ trees</p>
+          <details><summary>How it works</summary><p>The bulk loader fills leaf pages to 90% capacity from sorted keys, then builds parent levels from the leaves up. I compared the resulting index with one built by inserting each key as its record arrived.</p></details>
+          <a href="https://github.com/skittulls/toydb-dbms-assignment">View ToyDB on GitHub ↗</a>
+        </article>
+        <article id="alignment">
+          <h3>Sequence Alignment</h3>
+          <p class="kind">Linear-space algorithms</p>
+          <p>This C++ framework compares entire sequences or finds the best match between shorter regions.</p>
+          <p class="result"><strong>O(m) memory</strong> for Hirschberg alignment, down from O(n × m) for a full matrix.</p>
+          <p class="tech">C++20 · STL · CMake</p>
+          <details><summary>How it works</summary><p>The framework supports Needleman–Wunsch, Smith–Waterman and Gotoh. Hirschberg’s algorithm splits the alignment recursively and retains only the rows needed to find each split.</p></details>
+          <a href="https://github.com/skittulls/sequence-alignment-engine">View alignment engine on GitHub ↗</a>
+        </article>
+        <article id="chess">
+          <h3>Chess Engine</h3>
+          <p class="kind">Game tree search</p>
+          <p>I built a chess engine that evaluates moves with iterative deepening and alpha-beta pruning. It connects to standard chess interfaces through UCI.</p>
+          <p class="result"><strong>96% fewer nodes</strong> at depth four, from over 1.5 million to 60,000 per move.</p>
+          <p class="tech">C++ · UCI · Maia (Lc0)</p>
+          <details><summary>How it works</summary><p>The engine searches progressively deeper and skips branches that cannot improve the decision. It can also use Maia to select moves that reflect human play.</p></details>
+          <a href="https://github.com/NoobMaster00769/AI-Game-Solver">View chess project on GitHub ↗</a>
+        </article>
+      </div>
+    </section>
+    <section id="experience" aria-labelledby="exp">
+      <span class="watermark" aria-hidden="true">EXPERIENCE</span>
+      <div class="wrap">
+        <h2 id="exp">Experience &amp; awards</h2>
+        <div class="entry">
+          <span>Prometeo 2026</span>
+          <div><h3>Technical Events Assistant Head</h3><p>I coordinated technical events with student teams and external partners, managing operations for over 200 participants.</p></div>
+        </div>
+        <div class="entry">
+          <span>Prometeo 2025</span>
+          <div><h3>First place, Wire Wizards</h3><p>I developed a glove that recognizes Indian Sign Language gestures in real time using flex and orientation sensors connected over I²C.</p>
+          <a href="https://drive.google.com/file/d/1W2tUjh438zL02HJ9rOboW22UbruLgxSG/view?usp=sharing">View certificate ↗</a></div>
+        </div>
+      </div>
+      <div class="wrap stack">
+        <h3 id="stack-title">Tech stack</h3>
+        <div id="technologies" tabindex="0" role="region" aria-labelledby="stack-title">
+          <ul>
+            <li>C++</li>
+            <li>Python</li>
+            <li>Redis</li>
+            <li>FastAPI</li>
+            <li>PostgreSQL</li>
+            <li>PyTorch Lightning</li>
+            <li>C</li>
+            <li>Linux</li>
+            <li>CMake</li>
+            <li>Docker Compose</li>
+            <li>Celery</li>
+            <li>Hugging Face</li>
+            <li>NumPy</li>
+            <li>SQL</li>
+            <li>TypeScript</li>
+            <li>Next.js</li>
+            <li>Firebase</li>
+            <li>Pinecone</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="reach">
+      <span class="watermark" aria-hidden="true">CONTACT</span>
+      <div class="wrap">
+        <h2 id="reach">Contact</h2>
+        <a class="address" href="mailto:vidhisharma6904@gmail.com">vidhisharma6904@gmail.com ↗</a>
+        <div class="contact-actions">
+          <button class="copy" type="button" aria-live="polite" hidden>Copy email</button>
+          <a href="https://github.com/skittulls">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/vidhisharma0609/">LinkedIn ↗</a>
+        </div>
+        <a class="top" href="#about" aria-label="Back to top">↑</a>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="demo-title">
+    <form method="dialog"><button aria-label="Close demonstration">×</button></form>
+    <h2 id="demo-title"></h2>
+    <div class="demo-body"></div>
+  </dialog>
+</body>
+</html>
