@@ -259,7 +259,7 @@ h3 {
   height: var(--size);
   margin: 0 auto calc(var(--size) * 0.36 + 1rem);
   transform-style: preserve-3d;
-  transform: rotateX(-32deg) rotateY(-45deg);
+  transform: translateY(0) rotateX(-32deg) rotateY(-45deg) scale(1);
   transition: transform 0.5s cubic-bezier(0.2, 0.76, 0.25, 1);
 }
 .cube > span {
@@ -307,8 +307,8 @@ h3 {
   transform: translateY(-0.8rem) rotateX(-23deg) rotateY(-30deg) scale(1.06);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tile[aria-pressed="false"]:hover .cube {
-    transform: translateY(-0.35rem) rotateX(-28deg) rotateY(-37deg);
+  .tile:hover .cube {
+    transform: translateY(-0.8rem) rotateX(-5deg) rotateY(-7deg) scale(1.18);
   }
 }
 .controls:not([hidden]) {
